@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Things I Love To Do | Hafiz Biodata</title>
+    <link rel="stylesheet" href="style.css?v=62.0">
+    
+    <style>
+        /* Ruang Belakang untuk Bebola Cahaya (Orbs) */
+        .hobby-container-relative {
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Bebola Cahaya Terapung di belakang Grid */
+        .cosmic-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            animation: floatOrb 10s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+        .orb-1 { width: 300px; height: 300px; background: rgba(9, 132, 227, 0.4); top: -50px; left: -50px; }
+        .orb-2 { width: 250px; height: 250px; background: rgba(253, 121, 168, 0.3); bottom: -50px; right: -50px; animation-delay: -5s; }
+
+        @keyframes floatOrb {
+            0% { transform: translateY(0) translateX(0) scale(1); }
+            100% { transform: translateY(30px) translateX(30px) scale(1.1); }
+        }
+
+        /* Susunan Asimetri Bento */
+        .cosmic-bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: minmax(220px, auto);
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .cosmic-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 30px;
+            padding: 35px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            z-index: 1;
+        }
+
+        /* Ikon Gergasi Lutsinar di belakang (Watermark) */
+        .watermark-icon {
+            position: absolute;
+            right: -20px;
+            bottom: -30px;
+            font-size: 10rem;
+            opacity: 0.06;
+            z-index: -1;
+            transform: rotate(-15deg);
+            transition: all 0.5s ease;
+        }
+
+        .cosmic-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--trip-blue);
+            box-shadow: 0 20px 40px rgba(9, 132, 227, 0.25);
+        }
+
+        .cosmic-card:hover .watermark-icon {
+            transform: rotate(0deg) scale(1.1);
+            opacity: 0.15;
+            text-shadow: 0 0 20px var(--trip-blue);
+        }
+
+        /* Saiz Kotak Bento (Span) */
+        .span-2-col { grid-column: span 2; }
+        .span-1-col { grid-column: span 1; }
+        .span-3-col { grid-column: span 3; display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding: 25px 40px;}
+
+        /* Kandungan Teks */
+        .cosmic-badge {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            color: var(--trip-blue);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin-bottom: 20px;
+        }
+
+        /* Tukar warna badge kalau Dark Mode */
+        [data-theme="dark"] .cosmic-badge { color: #fff; background: rgba(9, 132, 227, 0.4); }
+
+        .cosmic-title {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--text-main);
+            margin: 0 0 10px 0;
+            letter-spacing: -0.5px;
+        }
+
+        .cosmic-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-weight: 600;
+            max-width: 90%;
+        }
+
+        .cosmic-footer {
+            margin-top: auto;
+            color: var(--pink-accent);
+            font-size: 0.85rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Layout Khas Untuk Kotak Memanjang (Bawah Sekali) */
+        .span-3-col .cosmic-desc { margin-bottom: 0; max-width: 60%; }
+        .span-3-col .watermark-icon { right: 5%; bottom: -50px; font-size: 12rem; }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1024px) {
+            .cosmic-bento-grid { grid-template-columns: repeat(2, 1fr); }
+            .span-2-col, .span-3-col { grid-column: span 2; }
+            .span-3-col { flex-direction: column; align-items: flex-start; }
+            .span-3-col .cosmic-desc { max-width: 100%; margin-bottom: 20px;}
+        }
+        @media (max-width: 768px) {
+            .cosmic-bento-grid { grid-template-columns: 1fr; }
+            .span-2-col, .span-1-col, .span-3-col { grid-column: span 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="video-bg-container">
+        <video autoplay loop muted playsinline class="video-bg-element">
+            <source src="video/vid.mp4" type="video/mp4">
+        </video>
+        <div class="video-bg-dimmer"></div>
+    </div>
+
+    <div class="app-container">
+        
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                🆔 <span>HAFIZ BIODATA</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html">🏠 <span>Home</span></a></li>
+                <li><a href="about.html">👤 <span>About Me</span></a></li>
+                <li><a href="family.html">👨‍👩‍👦 <span>Family</span></a></li>
+                <li><a href="hobby.html" class="active">📸 <span>Hobby</span></a></li>
+                <li><a href="chelsea.html">⚽ <span>Chelsea FC</span></a></li>
+                <li><a href="movies.html">🎬 <span>Favorite Movie</span></a></li>
+                <li><a href="contact.html">✉️ <span>Contact</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="content-wrapper">
+            
+            <div class="top-header">
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">🌙</button>
+                <a href="contact.html" class="btn-contact">Contact Me</a>
+            </div>
+
+            <div class="inner-container hobby-container-relative">
+                
+                <div class="cosmic-orb orb-1"></div>
+                <div class="cosmic-orb orb-2"></div>
+
+                <div class="hobby-header-area">
+                    <h2>Things I Love To Do ✨</h2>
+                    <p>A closer look into my personal lifestyle pillars, active pursuits, and creative outlets outside of academia.</p>
+                </div>
+
+                <div class="cosmic-bento-grid">
+                    
+                    <div class="cosmic-card span-2-col" style="border-top: 4px solid var(--trip-blue);">
+                        <span class="watermark-icon">🎬</span>
+                        <span class="cosmic-badge">Production Studio</span>
+                        <h3 class="cosmic-title">Cinematic Video Editing</h3>
+                        <p class="cosmic-desc">Piecing raw sequences together, syncing soundtracks, and constructing engaging digital narratives with precision pacing. Bringing stories to life frame by frame.</p>
+                        <div class="cosmic-footer">🔥 Desktop Post-Production & VFX</div>
+                    </div>
+
+                    <div class="cosmic-card span-1-col">
+                        <span class="watermark-icon">📸</span>
+                        <span class="cosmic-badge">Creative Lens</span>
+                        <h3 class="cosmic-title">Photography</h3>
+                        <p class="cosmic-desc">Documenting visual perspectives through a digital lens.</p>
+                        <div class="cosmic-footer">🎨 Visual Art</div>
+                    </div>
+
+                    <div class="cosmic-card span-1-col">
+                        <span class="watermark-icon">🏕️</span>
+                        <span class="cosmic-badge">Adventure</span>
+                        <h3 class="cosmic-title">Hiking Trails</h3>
+                        <p class="cosmic-desc">Trekking local ridges to capture high-altitude views.</p>
+                        <div class="cosmic-footer">🥾 Exploration</div>
+                    </div>
+
+                    <div class="cosmic-card span-2-col" style="border-bottom: 4px solid var(--pink-accent);">
+                        <span class="watermark-icon">📱</span>
+                        <span class="cosmic-badge">Social Media</span>
+                        <h3 class="cosmic-title">TikTok Media Creation</h3>
+                        <p class="cosmic-desc">Publishing high-impact short-form videos under <strong>@averageasianstudent</strong>, logging daily campus milestones and creative lifestyle edits to engage with the digital community.</p>
+                        <div class="cosmic-footer">🚀 Short-Form Content Strategy</div>
+                    </div>
+
+                    <div class="cosmic-card span-3-col">
+                        <span class="watermark-icon" style="opacity: 0.03;">🧠</span>
+                        <div>
+                            <span class="cosmic-badge">Knowledge</span>
+                            <h3 class="cosmic-title">Reading & Research</h3>
+                            <p class="cosmic-desc">Diving into published books, texts, and resources to continuously refine my perspectives across both creative and analytical domains.</p>
+                        </div>
+                        <div class="cosmic-footer" style="margin-top: 0; font-size: 1rem;">
+                            💡 Continuous Self-Learning
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <footer>
+                <p>© 2026 Hafiz Nu'man | Personal Website Portfolio</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        const currentTheme = localStorage.getItem('theme');
+
+        if (currentTheme) {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            if (currentTheme === 'dark') toggleBtn.textContent = '☀️';
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            toggleBtn.textContent = '☀️';
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light');
+                toggleBtn.textContent = '🌙';
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark');
+                toggleBtn.textContent = '☀️';
+            }
+        });
+    </script>
+
+</body>
+</html>

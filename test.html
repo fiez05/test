@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Video Background Diagnostic | Hafiz Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #0b0f17;
+            color: #ffffff;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Test Container System */
+        .test-wrapper {
+            position: relative;
+            z-index: 10;
+            padding: 50px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .diagnostic-card {
+            background-color: rgba(26, 31, 38, 0.85);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            margin-bottom: 30px;
+        }
+
+        h1 { font-size: 2rem; margin-bottom: 15px; color: #287dfa; }
+        h2 { font-size: 1.25rem; margin-bottom: 10px; color: #4ade80; }
+        p { font-size: 0.95rem; line-height: 1.6; color: #cbd5e1; margin-bottom: 15px; }
+        ul { margin-left: 20px; margin-bottom: 15px; color: #cbd5e1; }
+        li { margin-bottom: 8px; }
+
+        /* The Forced Background Canvas Video Engine */
+        .test-bg-viewport {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -9999 !important; /* Absolute lowest possible stack depth layer */
+            overflow: hidden;
+            background: linear-gradient(135deg, #1e365d 0%, #0b0f17 100%); /* Blue backup glow */
+        }
+
+        .test-bg-media {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .test-bg-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(11, 15, 23, 0.5);
+            z-index: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STAGE 1: BACKGROUND ENGINE LAYER -->
+    <div class="test-bg-viewport">
+        <!-- TEST PATH A: Try running your local asset folder video -->
+        <video autoplay loop muted playsinline class="test-bg-media">
+            <source src="video/vid.mp4" type="video/mp4">
+            
+            <!-- TEST PATH B: Backup online web link stream (Bypasses all computer driver restrictions) -->
+            <!-- To test Path B, remove the "video/vid.mp4" line above and uncomment the link line below -->
+            <!-- <source src="https://assets.mixkit.co/videos/preview/mixkit-abstract-laser-lights-background-glow-41852-large.mp4" type="video/mp4"> -->
+            
+            Your browser does not support the video tag.
+        </video>
+        <div class="test-bg-overlay"></div>
+    </div>
+
+    <!-- STAGE 2: DIAGNOSTIC INTERFACE PANEL -->
+    <div class="test-wrapper">
+        <div class="diagnostic-card">
+            <h1>🔍 Background Video Diagnostic Console</h1>
+            <p>If you see a moving background playing behind this transparent glass card, your file structure, coding variables, and computer tracking layout are running perfectly!</p>
+        </div>
+
+        <div class="diagnostic-card">
+            <h2>📋 What am I seeing on my screen?</h2>
+            
+            <ul>
+                <li><strong>Case A: Moving Video is Visible.</strong> Your local file layout configuration is clean. You can safely use the unified code files we generated earlier!</li>
+                <li><strong>Case B: Screen stays dark blue/black.</strong> Opera GX is explicitly blocking local file asset playback (`file:///` protocol restrictions) or the `.mp4` container codec framework is unreadable.</li>
+            </ul>
+        </div>
+
+        <div class="diagnostic-card">
+            <h2>🛠️ How do I force Case B to clear?</h2>
+            <p>1. Open Visual Studio Code, open the extensions marketplace panel on the far left column, type <strong>Live Server</strong>, and click install.</p>
+            <p>2. Once the extension finishes setting up, look at your file listing panel, right-click directly on this <strong>test.html</strong> file name, and choose <strong>"Open with Live Server"</strong>.</p>
+            <p>This tricks Opera GX into thinking your project files are live on an active host domain rather than a local hard drive, turning on automatic permissions for media loading!</p>
+        </div>
+    </div>
+
+</body>
+</html>

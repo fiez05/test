@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hafiz Nu'man | Personal Biodata Platform</title>
+    <!-- Rujukan CSS Utama -->
+    <link rel="stylesheet" href="style.css?v=62.0">
+    
+    <!-- CSS KHAS UNTUK LAMAN UTAMA (BENTO GRID DESIGN) -->
+    <style>
+        .bento-dashboard {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: minmax(180px, auto);
+            gap: 24px;
+            padding: 20px 40px 60px 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .bento-item {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 28px;
+            padding: 30px;
+            box-shadow: 0 15px 35px var(--shadow-color);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bento-item:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 20px 45px rgba(9, 132, 227, 0.25);
+            border-color: var(--trip-blue);
+        }
+
+        /* Hero Item Memakan 2 Kolum & 2 Baris */
+        .bento-hero { grid-column: span 2; grid-row: span 2; padding: 0; min-height: 420px; border: none; }
+        .bento-hero-img { position: absolute; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+        .bento-hero-overlay { position: absolute; width: 100%; height: 100%; background: linear-gradient(to top, rgba(11, 19, 43, 0.95) 0%, rgba(11, 19, 43, 0.2) 100%); z-index: 2; }
+        .bento-hero-content { position: relative; z-index: 3; padding: 45px; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+        .bento-hero-content h1 { color: #fff; font-size: 3.2rem; font-weight: 900; margin-bottom: 10px; line-height: 1.1; letter-spacing: -1px; text-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .bento-hero-content p { color: rgba(255,255,255,0.85); font-size: 1.1rem; max-width: 85%; margin-bottom: 25px; line-height: 1.5; }
+        
+        .bento-tag-wrap { display: flex; gap: 12px; flex-wrap: wrap; }
+        .bento-tag { background: rgba(255,255,255,0.15); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); color: #fff; padding: 8px 18px; border-radius: 20px; font-size: 0.85rem; font-weight: 800; border: 1px solid rgba(255,255,255,0.2); box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+
+        /* General Info Formatting */
+        .bento-title { font-size: 1.4rem; font-weight: 800; color: var(--text-main); margin-bottom: 10px; }
+        .bento-desc { font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; margin-bottom: auto; }
+        
+        /* Profile Info Line */
+        .bento-profile { display: flex; flex-direction: column; justify-content: center; }
+        .info-line { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px dashed var(--border-color); padding: 12px 0; }
+        .info-line:last-child { border-bottom: none; }
+        .info-label { font-size: 0.75rem; text-transform: uppercase; font-weight: 800; color: var(--trip-blue); }
+        .info-val { font-size: 0.95rem; font-weight: 800; color: var(--text-main); text-align: right; }
+
+        /* Themed Color Cards */
+        .bento-chelsea { background: linear-gradient(135deg, #001489, #0322c4); color: white; border: none; }
+        .bento-chelsea .bento-title { color: white; }
+        .bento-chelsea .bento-desc { color: rgba(255,255,255,0.8); }
+        
+        .bento-movie { background: linear-gradient(135deg, #1e272e, #000000); color: white; border: none; }
+        .bento-movie .bento-title { color: white; }
+        .bento-movie .bento-desc { color: rgba(255,255,255,0.8); }
+
+        .bento-family { background: linear-gradient(135deg, var(--pink-accent), #ff9ff3); color: white; border: none; }
+        .bento-family .bento-title { color: white; }
+        .bento-family .bento-desc { color: rgba(255,255,255,0.9); }
+
+        .bento-icon { font-size: 2.2rem; margin-bottom: 15px; }
+
+        /* Buttons Inside Bento */
+        .bento-action { display: inline-block; margin-top: 20px; padding: 12px 20px; background: var(--input-bg); color: var(--trip-blue); border-radius: 20px; font-weight: 800; font-size: 0.85rem; text-transform: uppercase; text-decoration: none; text-align: center; transition: all 0.3s; }
+        .bento-action:hover { background: var(--trip-blue); color: white; }
+        
+        .bento-chelsea .bento-action, .bento-movie .bento-action, .bento-family .bento-action { background: rgba(255,255,255,0.15); color: white; backdrop-filter: blur(5px); }
+        .bento-chelsea .bento-action:hover, .bento-movie .bento-action:hover, .bento-family .bento-action:hover { background: rgba(255,255,255,0.3); transform: scale(1.05); }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 1200px) {
+            .bento-dashboard { grid-template-columns: repeat(2, 1fr); }
+            .bento-hero { grid-column: span 2; grid-row: span 1; min-height: 350px; }
+        }
+        @media (max-width: 768px) {
+            .bento-dashboard { grid-template-columns: 1fr; padding: 20px; }
+            .bento-hero { grid-column: span 1; }
+            .bento-hero-content h1 { font-size: 2.5rem; }
+            .bento-hero-content p { max-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Latar Belakang Video -->
+    <div class="video-bg-container">
+        <video autoplay loop muted playsinline class="video-bg-element">
+            <source src="video/vid.mp4" type="video/mp4">
+        </video>
+        <div class="video-bg-dimmer"></div>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                🆔 <span>HAFIZ BIODATA</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html" class="active">🏠 <span>Home</span></a></li>
+                <li><a href="about.html">👤 <span>About Me</span></a></li>
+                <li><a href="family.html">👨‍👩‍👦 <span>Family</span></a></li>
+                <li><a href="hobby.html">📸 <span>Hobby</span></a></li>
+                <li><a href="chelsea.html">⚽ <span>Chelsea FC</span></a></li>
+                <li><a href="movies.html">🎬 <span>Favorite Movie</span></a></li>
+                <li><a href="contact.html">✉️ <span>Contact</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="content-wrapper">
+            
+            <div class="top-header">
+                <!-- BUTANG TOGGLE TEMA -->
+                <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle Theme">🌙</button>
+                <a href="contact.html" class="btn-contact">Contact Me</a>
+            </div>
+
+            <!-- BENTO BOX DASHBOARD GRID -->
+            <div class="bento-dashboard">
+                
+                <!-- KOTAK 1: MAIN HERO -->
+                <div class="bento-item bento-hero">
+                    <img src="picture/fam%20pic.jpeg" alt="Family Background" class="bento-hero-img">
+                    <div class="bento-hero-overlay"></div>
+                    <div class="bento-hero-content">
+                        <h1>Welcome to My Space.</h1>
+                        <p>Hi, I'm Hafiz Nu'man. An Information Science student & UiTM Kedah Activist navigating through life, codes, and creativity. Step inside my digital portfolio.</p>
+                        <div class="bento-tag-wrap">
+                            <span class="bento-tag">✨ Information Science</span>
+                            <span class="bento-tag">🔥 UiTM Kedah Activist</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KOTAK 2: PRIMARY INFO -->
+                <div class="bento-item bento-profile">
+                    <h3 class="bento-title">Primary Info</h3>
+                    <div class="info-line">
+                        <span class="info-label">Full Name</span>
+                        <span class="info-val">Hafiz Nu'man</span>
+                    </div>
+                    <div class="info-line">
+                        <span class="info-label">Age</span>
+                        <span class="info-val">21 Years (2026)</span>
+                    </div>
+                    <div class="info-line">
+                        <span class="info-label">Program</span>
+                        <span class="info-val">Info Management</span>
+                    </div>
+                    <div class="info-line">
+                        <span class="info-label">Location</span>
+                        <span class="info-val">Merbok, Kedah</span>
+                    </div>
+                    <a href="about.html" class="bento-action">Read Full Bio</a>
+                </div>
+
+                <!-- KOTAK 3: CHELSEA FC -->
+                <div class="bento-item bento-chelsea">
+                    <div class="bento-icon">⚽</div>
+                    <h3 class="bento-title">Pride of London</h3>
+                    <p class="bento-desc">Dive into match fixtures, team history, and my ultimate all-time Chelsea XI.</p>
+                    <a href="chelsea.html" class="bento-action">Explore Blue</a>
+                </div>
+
+                <!-- KOTAK 4: MOVIE -->
+                <div class="bento-item bento-movie">
+                    <div class="bento-icon">🎬</div>
+                    <h3 class="bento-title">Cinematic Picks</h3>
+                    <p class="bento-desc">My top ranked movies, films, and favorite watchlists.</p>
+                    <a href="movies.html" class="bento-action">View Watchlist</a>
+                </div>
+
+                <!-- KOTAK 5: FAMILY -->
+                <div class="bento-item bento-family">
+                    <div class="bento-icon">👨‍👩‍👦</div>
+                    <h3 class="bento-title">My Family</h3>
+                    <p class="bento-desc">The foundational rock and pillars of strength that guide my journey.</p>
+                    <a href="family.html" class="bento-action">Meet Them</a>
+                </div>
+
+                <!-- KOTAK 6: ACADEMICS -->
+                <div class="bento-item">
+                    <div class="bento-icon">🎓</div>
+                    <h3 class="bento-title">UiTM Kedah</h3>
+                    <p class="bento-desc">Merbok Campus. The academic core hub for database & info management.</p>
+                    <!-- PAUTAN TELAH DIKEMASKINI DI SINI -->
+                    <a href="https://kedah.uitm.edu.my" target="_blank" class="bento-action">View Academics</a>
+                </div>
+
+            </div>
+
+            <footer>
+                <p>© 2026 Hafiz Nu'man | Personal Website Portfolio</p>
+            </footer>
+
+        </main>
+    </div>
+
+    <!-- SCRIPT JAVASCRIPT UNTUK FUNGSI TOGGLE -->
+    <script>
+        const toggleBtn = document.getElementById('theme-toggle');
+        const currentTheme = localStorage.getItem('theme');
+
+        // Set tema mengikut memori (localStorage) atau tetapan sistem peranti
+        if (currentTheme) {
+            document.documentElement.setAttribute('data-theme', currentTheme);
+            if (currentTheme === 'dark') toggleBtn.textContent = '☀️';
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            toggleBtn.textContent = '☀️';
+        }
+
+        // Fungsi klik untuk menukar tema
+        toggleBtn.addEventListener('click', () => {
+            let theme = document.documentElement.getAttribute('data-theme');
+            
+            if (theme === 'dark') {
+                document.documentElement.setAttribute('data-theme', 'light');
+                localStorage.setItem('theme', 'light'); // Simpan dalam memori
+                toggleBtn.textContent = '🌙'; // Ikon bulan untuk mode cerah
+            } else {
+                document.documentElement.setAttribute('data-theme', 'dark');
+                localStorage.setItem('theme', 'dark'); // Simpan dalam memori
+                toggleBtn.textContent = '☀️'; // Ikon matahari untuk mode gelap
+            }
+        });
+    </script>
+
+</body>
+</html>

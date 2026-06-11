@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Me | Hafiz Biodata Platform</title>
+    <link rel="stylesheet" href="style.css?v=60.0">
+    <style>
+        /* Gaya Khas untuk Halaman Contact */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        .contact-info-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .contact-info-list li {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin-bottom: 20px;
+            padding: 20px;
+            background-color: var(--input-bg);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px var(--shadow-color);
+        }
+
+        .contact-info-list li:hover {
+            transform: translateX(10px);
+            border-color: var(--trip-blue);
+            box-shadow: 0 10px 25px rgba(9, 132, 227, 0.2);
+        }
+
+        .contact-icon {
+            font-size: 1.8rem;
+            background-color: var(--card-bg);
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            box-shadow: 0 5px 15px var(--shadow-color);
+            flex-shrink: 0;
+        }
+
+        .contact-text-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .contact-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--pink-accent);
+            letter-spacing: 1px;
+        }
+
+        .contact-value {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        /* Gaya Kotak WhatsApp Connect */
+        .contact-form-container {
+            background: var(--input-bg);
+            padding: 40px 30px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-color);
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            justify-content: center;
+        }
+
+        .qr-code-box {
+            background-color: #ffffff;
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+            border: 3px solid var(--trip-blue);
+            transition: transform 0.3s ease;
+        }
+
+        .qr-code-box:hover {
+            transform: scale(1.05);
+        }
+
+        .qr-code-img {
+            width: 200px;
+            height: 200px;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #25D366, #128C7E); /* Warna Rasmi WhatsApp */
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            width: 100%;
+            max-width: 300px;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 35px rgba(37, 211, 102, 0.5);
+        }
+
+        @media (max-width: 992px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Latar Belakang Video -->
+    <div class="video-bg-container">
+        <video autoplay loop muted playsinline class="video-bg-element">
+            <source src="video/vid.mp4" type="video/mp4">
+        </video>
+        <div class="video-bg-dimmer"></div>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                🆔 <span>HAFIZ BIODATA</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="index.html">🏠 <span>Home</span></a></li>
+                <li><a href="about.html">👤 <span>About Me</span></a></li>
+                <li><a href="family.html">👨‍👩‍👦 <span>Family</span></a></li>
+                <li><a href="hobby.html">📸 <span>Hobby</span></a></li>
+                <li><a href="chelsea.html">⚽ <span>Chelsea FC</span></a></li>
+                <li><a href="movies.html">🎬 <span>Favorite Movie</span></a></li>
+                <li><a href="contact.html" class="active">✉️ <span>Contact</span></a></li>
+            </ul>
+        </aside>
+
+        <main class="content-wrapper">
+            
+            <div class="top-header">
+                <span style="font-weight: 800; color: var(--trip-blue); text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem;">Get In Touch</span>
+            </div>
+
+            <div class="inner-container">
+                
+                <div class="hobby-header-area">
+                    <h2 style="color: white; text-shadow: 0 2px 15px rgba(0,0,0,0.8);">Let's Connect ✉️</h2>
+                    <p style="color: rgba(255,255,255,0.9); font-weight: 600; text-shadow: 0 2px 10px rgba(0,0,0,0.8);">Have an inquiry or want to collaborate on content? Reach out via any of the channels below.</p>
+                </div>
+
+                <!-- KAD UTAMA CONTACT -->
+                <div class="premium-glass-card" style="border-top: 6px solid var(--trip-blue);">
+                    
+                    <div class="contact-wrapper">
+                        
+                        <!-- BAHAGIAN KIRI: MAKLUMAT PERHUBUNGAN -->
+                        <div class="contact-left">
+                            <h3 style="font-size: 1.8rem; margin-bottom: 10px; color: var(--text-main);">My Channels</h3>
+                            <p style="color: var(--text-muted); font-weight: 500; font-size: 0.95rem; margin-bottom: 25px;">I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.</p>
+                            
+                            <ul class="contact-info-list">
+                                <li>
+                                    <div class="contact-icon">📧</div>
+                                    <div class="contact-text-group">
+                                        <span class="contact-label">Email Address</span>
+                                        <span class="contact-value">nightshed117@gmail.com</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="contact-icon">📸</div>
+                                    <div class="contact-text-group">
+                                        <span class="contact-label">Instagram</span>
+                                        <span class="contact-value">@averageasianstudent</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="contact-icon">🎵</div>
+                                    <div class="contact-text-group">
+                                        <span class="contact-label">TikTok Account</span>
+                                        <span class="contact-value">@averageasianstudent</span>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="contact-icon">📞</div>
+                                    <div class="contact-text-group">
+                                        <span class="contact-label">Phone Contact</span>
+                                        <span class="contact-value">011 - 1850 - 4910</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- BAHAGIAN KANAN: WHATSAPP DIRECT CONNECT -->
+                        <div class="contact-right">
+                            <div class="contact-form-container">
+                                <h3 style="font-size: 1.6rem; margin-bottom: 10px; color: var(--text-main);">Chat on WhatsApp</h3>
+                                <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 25px; font-weight: 500;">Scan the QR code or click the button below to text me directly!</p>
+                                
+                                <!-- QR Code Box -->
+                                <div class="qr-code-box">
+                                    <img src="picture/qrws.jpeg" alt="WhatsApp QR Code" class="qr-code-img">
+                                </div>
+                                
+                                <!-- Link Butang WhatsApp -->
+                                <a href="https://wa.link/nnx1vi" target="_blank" class="submit-btn">
+                                    <span style="font-size: 1.3rem;">💬</span> Send Message
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+
+            <footer>
+                <p>© 2026 Hafiz Nu'man | Personal Website Portfolio</p>
+            </footer>
+
+        </main>
+    </div>
+
+</body>
+</html>
